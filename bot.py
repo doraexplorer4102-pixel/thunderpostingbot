@@ -35,6 +35,11 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
 )
+# httpx logs every Telegram API call at INFO, and that line includes the full
+# bot token in the URL. Keep those libraries at WARNING so the token never
+# lands in the logs and only real problems show up.
+for _noisy in ("httpx", "httpcore"):
+    logging.getLogger(_noisy).setLevel(logging.WARNING)
 logger = logging.getLogger("thunder_bot")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
